@@ -95,8 +95,10 @@ let versions=[];       // distinct versions for current spot, oldest first
 let sel=-1,cmpSel=-1,comparing=false,playing=null,walkId=0;
 const meta=new Map();  // release n -> capture info text
 
-const saved=JSON.parse(store.get('view')||'null');
+const hashV=location.hash.slice(1).split(',').map(Number);
+const saved=hashV.length>=2&&hashV.every(isFinite)?[hashV[0],hashV[1],hashV[2]||16]:JSON.parse(store.get('view')||'null');
 const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:19,worldCopyJump:true}).setView(saved?[saved[0],saved[1]]:[9.9658,76.2422],saved?saved[2]:15);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).split(',').map(Number);if(h.length>=2&&h.every(isFinite))map.setView([h[0],h[1]],h[2]||16)});
 L.control.zoom({position:'topright'}).addTo(map);
 map.createPane('left');map.getPane('left').style.zIndex=250;
 map.createPane('right');map.getPane('right').style.zIndex=260;
